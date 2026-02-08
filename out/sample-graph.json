@@ -1,0 +1,475 @@
+{
+  "nodes": {
+    "AppModule": {
+      "id": "AppModule",
+      "label": "AppModule",
+      "metadata": {
+        "type": "module",
+        "global": false,
+        "dynamic": false
+      }
+    },
+    "UsersModule": {
+      "id": "UsersModule",
+      "label": "UsersModule",
+      "metadata": {
+        "type": "module",
+        "global": false,
+        "dynamic": false
+      }
+    },
+    "AuthModule": {
+      "id": "AuthModule",
+      "label": "AuthModule",
+      "metadata": {
+        "type": "module",
+        "global": false,
+        "dynamic": false
+      }
+    },
+    "DatabaseModule": {
+      "id": "DatabaseModule",
+      "label": "DatabaseModule",
+      "metadata": {
+        "type": "module",
+        "global": true,
+        "dynamic": false
+      }
+    },
+    "ConfigModule": {
+      "id": "ConfigModule",
+      "label": "ConfigModule",
+      "metadata": {
+        "type": "module",
+        "global": true,
+        "dynamic": true
+      }
+    },
+    "UsersController": {
+      "id": "UsersController",
+      "label": "UsersController",
+      "parent": "UsersModule",
+      "metadata": {
+        "type": "controller",
+        "scope": "DEFAULT"
+      }
+    },
+    "UsersService": {
+      "id": "UsersService",
+      "label": "UsersService",
+      "parent": "UsersModule",
+      "metadata": {
+        "type": "provider",
+        "scope": "DEFAULT",
+        "initTime": 5
+      }
+    },
+    "UsersRepository": {
+      "id": "UsersRepository",
+      "label": "UsersRepository",
+      "parent": "UsersModule",
+      "metadata": {
+        "type": "provider",
+        "scope": "DEFAULT",
+        "initTime": 12
+      }
+    },
+    "AuthController": {
+      "id": "AuthController",
+      "label": "AuthController",
+      "parent": "AuthModule",
+      "metadata": {
+        "type": "controller",
+        "scope": "DEFAULT"
+      }
+    },
+    "AuthService": {
+      "id": "AuthService",
+      "label": "AuthService",
+      "parent": "AuthModule",
+      "metadata": {
+        "type": "provider",
+        "scope": "DEFAULT",
+        "initTime": 8
+      }
+    },
+    "JwtService": {
+      "id": "JwtService",
+      "label": "JwtService",
+      "parent": "AuthModule",
+      "metadata": {
+        "type": "provider",
+        "scope": "DEFAULT",
+        "initTime": 3
+      }
+    },
+    "AuthGuard": {
+      "id": "AuthGuard",
+      "label": "AuthGuard",
+      "parent": "AuthModule",
+      "metadata": {
+        "type": "injectable",
+        "subtype": "guard",
+        "scope": "DEFAULT"
+      }
+    },
+    "RolesGuard": {
+      "id": "RolesGuard",
+      "label": "RolesGuard",
+      "parent": "AuthModule",
+      "metadata": {
+        "type": "injectable",
+        "subtype": "guard",
+        "scope": "DEFAULT"
+      }
+    },
+    "LoggingInterceptor": {
+      "id": "LoggingInterceptor",
+      "label": "LoggingInterceptor",
+      "parent": "AppModule",
+      "metadata": {
+        "type": "injectable",
+        "subtype": "interceptor",
+        "scope": "DEFAULT"
+      }
+    },
+    "ValidationPipe": {
+      "id": "ValidationPipe",
+      "label": "ValidationPipe",
+      "parent": "AppModule",
+      "metadata": {
+        "type": "injectable",
+        "subtype": "pipe",
+        "scope": "DEFAULT"
+      }
+    },
+    "HttpExceptionFilter": {
+      "id": "HttpExceptionFilter",
+      "label": "HttpExceptionFilter",
+      "parent": "AppModule",
+      "metadata": {
+        "type": "injectable",
+        "subtype": "filter",
+        "scope": "DEFAULT"
+      }
+    },
+    "DatabaseService": {
+      "id": "DatabaseService",
+      "label": "DatabaseService",
+      "parent": "DatabaseModule",
+      "metadata": {
+        "type": "provider",
+        "scope": "DEFAULT",
+        "initTime": 45,
+        "exported": true
+      }
+    },
+    "ConfigService": {
+      "id": "ConfigService",
+      "label": "ConfigService",
+      "parent": "ConfigModule",
+      "metadata": {
+        "type": "provider",
+        "scope": "DEFAULT",
+        "initTime": 2,
+        "exported": true
+      }
+    },
+    "CacheService": {
+      "id": "CacheService",
+      "label": "CacheService",
+      "parent": "AppModule",
+      "metadata": {
+        "type": "provider",
+        "scope": "REQUEST",
+        "initTime": 1
+      }
+    },
+    "AppService": {
+      "id": "AppService",
+      "label": "AppService",
+      "parent": "AppModule",
+      "metadata": {
+        "type": "provider",
+        "scope": "DEFAULT",
+        "initTime": 15
+      }
+    }
+  },
+  "edges": {
+    "edge-1": {
+      "id": "edge-1",
+      "source": "AppModule",
+      "target": "UsersModule",
+      "metadata": {
+        "type": "module-to-module"
+      }
+    },
+    "edge-2": {
+      "id": "edge-2",
+      "source": "AppModule",
+      "target": "AuthModule",
+      "metadata": {
+        "type": "module-to-module"
+      }
+    },
+    "edge-3": {
+      "id": "edge-3",
+      "source": "AppModule",
+      "target": "DatabaseModule",
+      "metadata": {
+        "type": "module-to-module"
+      }
+    },
+    "edge-4": {
+      "id": "edge-4",
+      "source": "AppModule",
+      "target": "ConfigModule",
+      "metadata": {
+        "type": "module-to-module"
+      }
+    },
+    "edge-5": {
+      "id": "edge-5",
+      "source": "UsersModule",
+      "target": "DatabaseModule",
+      "metadata": {
+        "type": "module-to-module"
+      }
+    },
+    "edge-6": {
+      "id": "edge-6",
+      "source": "AuthModule",
+      "target": "UsersModule",
+      "metadata": {
+        "type": "module-to-module"
+      }
+    },
+    "edge-7": {
+      "id": "edge-7",
+      "source": "AuthModule",
+      "target": "ConfigModule",
+      "metadata": {
+        "type": "module-to-module"
+      }
+    },
+    "edge-10": {
+      "id": "edge-10",
+      "source": "UsersController",
+      "target": "UsersService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-11": {
+      "id": "edge-11",
+      "source": "UsersService",
+      "target": "UsersRepository",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-12": {
+      "id": "edge-12",
+      "source": "UsersRepository",
+      "target": "DatabaseService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-13": {
+      "id": "edge-13",
+      "source": "AuthController",
+      "target": "AuthService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-14": {
+      "id": "edge-14",
+      "source": "AuthService",
+      "target": "JwtService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-15": {
+      "id": "edge-15",
+      "source": "AuthService",
+      "target": "UsersService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-16": {
+      "id": "edge-16",
+      "source": "AuthService",
+      "target": "ConfigService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-17": {
+      "id": "edge-17",
+      "source": "AuthGuard",
+      "target": "AuthService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-18": {
+      "id": "edge-18",
+      "source": "DatabaseService",
+      "target": "ConfigService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    },
+    "edge-19": {
+      "id": "edge-19",
+      "source": "AppService",
+      "target": "CacheService",
+      "metadata": {
+        "type": "class-to-class",
+        "injectionType": "constructor"
+      }
+    }
+  },
+  "entrypoints": {
+    "UsersController": [
+      {
+        "type": "http",
+        "methodName": "findAll",
+        "className": "UsersController",
+        "metadata": {
+          "path": "/users",
+          "requestMethod": "GET"
+        }
+      },
+      {
+        "type": "http",
+        "methodName": "findOne",
+        "className": "UsersController",
+        "metadata": {
+          "path": "/users/:id",
+          "requestMethod": "GET"
+        }
+      },
+      {
+        "type": "http",
+        "methodName": "create",
+        "className": "UsersController",
+        "metadata": {
+          "path": "/users",
+          "requestMethod": "POST"
+        }
+      },
+      {
+        "type": "http",
+        "methodName": "update",
+        "className": "UsersController",
+        "metadata": {
+          "path": "/users/:id",
+          "requestMethod": "PUT"
+        }
+      },
+      {
+        "type": "http",
+        "methodName": "remove",
+        "className": "UsersController",
+        "metadata": {
+          "path": "/users/:id",
+          "requestMethod": "DELETE"
+        }
+      }
+    ],
+    "AuthController": [
+      {
+        "type": "http",
+        "methodName": "login",
+        "className": "AuthController",
+        "metadata": {
+          "path": "/auth/login",
+          "requestMethod": "POST"
+        }
+      },
+      {
+        "type": "http",
+        "methodName": "register",
+        "className": "AuthController",
+        "metadata": {
+          "path": "/auth/register",
+          "requestMethod": "POST"
+        }
+      },
+      {
+        "type": "http",
+        "methodName": "refresh",
+        "className": "AuthController",
+        "metadata": {
+          "path": "/auth/refresh",
+          "requestMethod": "POST"
+        }
+      },
+      {
+        "type": "http",
+        "methodName": "profile",
+        "className": "AuthController",
+        "metadata": {
+          "path": "/auth/profile",
+          "requestMethod": "GET"
+        }
+      }
+    ]
+  },
+  "extras": {
+    "orphanedEnhancers": [],
+    "attachedEnhancers": [
+      {
+        "nodeId": "AuthGuard",
+        "enhancerMetaHostClassName": "UsersController",
+        "methodName": "findAll",
+        "subtype": "guard"
+      },
+      {
+        "nodeId": "AuthGuard",
+        "enhancerMetaHostClassName": "UsersController",
+        "methodName": "create",
+        "subtype": "guard"
+      },
+      {
+        "nodeId": "RolesGuard",
+        "enhancerMetaHostClassName": "UsersController",
+        "methodName": "remove",
+        "subtype": "guard"
+      },
+      {
+        "nodeId": "LoggingInterceptor",
+        "enhancerMetaHostClassName": "UsersController",
+        "methodName": "findAll",
+        "subtype": "interceptor"
+      },
+      {
+        "nodeId": "ValidationPipe",
+        "enhancerMetaHostClassName": "UsersController",
+        "methodName": "create",
+        "subtype": "pipe"
+      },
+      {
+        "nodeId": "HttpExceptionFilter",
+        "enhancerMetaHostClassName": "AuthController",
+        "methodName": "login",
+        "subtype": "filter"
+      }
+    ]
+  }
+}
