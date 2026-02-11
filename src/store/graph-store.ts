@@ -34,6 +34,9 @@ interface GraphState {
   selectedNode: GraphNode | null;
   selectedEntrypoint: Entrypoint | null;
 
+  // Layout tracking
+  layoutVersion: number;
+
   // Actions
   setGraph: (json: SerializedGraphJson) => void;
   setViewMode: (mode: ViewMode) => void;
@@ -91,6 +94,7 @@ export const useGraphStore = create<GraphState>((set, get) => ({
   selectedNodeId: null,
   selectedNode: null,
   selectedEntrypoint: null,
+  layoutVersion: 0,
 
   // Actions
   setGraph: (json) => {
@@ -109,13 +113,14 @@ export const useGraphStore = create<GraphState>((set, get) => ({
       selectedNodeId: null,
       selectedNode: null,
       selectedEntrypoint: null,
+      layoutVersion: get().layoutVersion + 1,
     });
   },
 
   setViewMode: (mode) => {
     const state = { ...get(), viewMode: mode };
     const { nodes, edges } = computeFlowGraph(state);
-    set({ viewMode: mode, nodes, edges, selectedNodeId: null, selectedNode: null });
+    set({ viewMode: mode, nodes, edges, selectedNodeId: null, selectedNode: null, layoutVersion: get().layoutVersion + 1 });
   },
 
   setHeatmapEnabled: (enabled) => {
@@ -127,13 +132,13 @@ export const useGraphStore = create<GraphState>((set, get) => ({
   setShowInternals: (show) => {
     const state = { ...get(), showInternals: show };
     const { nodes, edges } = computeFlowGraph(state);
-    set({ showInternals: show, nodes, edges });
+    set({ showInternals: show, nodes, edges, layoutVersion: get().layoutVersion + 1 });
   },
 
   setSearchQuery: (query) => {
     const state = { ...get(), searchQuery: query };
     const { nodes, edges } = computeFlowGraph(state);
-    set({ searchQuery: query, nodes, edges });
+    set({ searchQuery: query, nodes, edges, layoutVersion: get().layoutVersion + 1 });
   },
 
   toggleTypeFilter: (type) => {
@@ -145,13 +150,13 @@ export const useGraphStore = create<GraphState>((set, get) => ({
     }
     const state = { ...get(), typeFilters: newFilters };
     const { nodes, edges } = computeFlowGraph(state);
-    set({ typeFilters: newFilters, nodes, edges });
+    set({ typeFilters: newFilters, nodes, edges, layoutVersion: get().layoutVersion + 1 });
   },
 
   clearTypeFilters: () => {
     const state = { ...get(), typeFilters: new Set<NodeMetadata["type"]>() };
     const { nodes, edges } = computeFlowGraph(state);
-    set({ typeFilters: new Set(), nodes, edges });
+    set({ typeFilters: new Set(), nodes, edges, layoutVersion: get().layoutVersion + 1 });
   },
 
   selectNode: (nodeId) => {
@@ -167,7 +172,7 @@ export const useGraphStore = create<GraphState>((set, get) => ({
   refreshLayout: () => {
     const state = get();
     const { nodes, edges } = computeFlowGraph(state);
-    set({ nodes, edges });
+    set({ nodes, edges, layoutVersion: get().layoutVersion + 1 });
   },
 
   clearGraph: () => {

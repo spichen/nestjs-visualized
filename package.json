@@ -1,6 +1,6 @@
 {
   "name": "nestjs-visualized",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Visualize NestJS dependency injection graphs interactively",
   "keywords": [
     "nestjs",

@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useRef, useEffect } from "react";
+import { useCallback } from "react";
 import {
   ReactFlow,
   Background,
   Controls,
   MiniMap,
-  useReactFlow,
   ReactFlowProvider,
   NodeMouseHandler,
 } from "@xyflow/react";
@@ -28,23 +27,10 @@ const nodeTypes = {
 };
 
 function GraphCanvasInner() {
-  const { fitView } = useReactFlow();
-  const containerRef = useRef<HTMLDivElement>(null);
-
   const nodes = useGraphStore((state) => state.nodes);
   const edges = useGraphStore((state) => state.edges);
-  const selectedNodeId = useGraphStore((state) => state.selectedNodeId);
+  const layoutVersion = useGraphStore((state) => state.layoutVersion);
   const selectNode = useGraphStore((state) => state.selectNode);
-
-  // Fit view when nodes change
-  useEffect(() => {
-    if (nodes.length > 0) {
-      const timer = setTimeout(() => {
-        fitView({ padding: 0.2, duration: 300 });
-      }, 50);
-      return () => clearTimeout(timer);
-    }
-  }, [nodes, fitView]);
 
   const onNodeClick: NodeMouseHandler = useCallback(
     (_, node) => {
@@ -57,21 +43,17 @@ function GraphCanvasInner() {
     selectNode(null);
   }, [selectNode]);
 
-  // Add selected class to nodes
-  const nodesWithSelection = nodes.map((node) => ({
-    ...node,
-    selected: node.id === selectedNodeId,
-  }));
-
   return (
-    <div ref={containerRef} className="w-full h-full">
+    <div className="w-full h-full">
       <ReactFlow
-        nodes={nodesWithSelection}
-        edges={edges}
+        key={layoutVersion}
+        defaultNodes={nodes}
+        defaultEdges={edges}
         nodeTypes={nodeTypes}
         onNodeClick={onNodeClick}
         onPaneClick={onPaneClick}
         fitView
+        fitViewOptions={{ padding: 0.2 }}
         minZoom={0.1}
         maxZoom={2}
         proOptions={{ hideAttribution: true }}

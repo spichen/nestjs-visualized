@@ -72,7 +72,9 @@ if (portIndex !== -1 && args[portIndex + 1]) {
 }
 
 // Get target URL
-const targetUrl = args.find((a) => !a.startsWith("-") && a !== args[portIndex + 1]);
+const targetUrl = args.find(
+  (a) => !a.startsWith("-") && (portIndex === -1 || a !== args[portIndex + 1])
+);
 if (!targetUrl) {
   console.error("\x1b[31mError: Please provide the NestJS app URL\x1b[0m");
   console.log("Run with --help for usage information");

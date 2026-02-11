@@ -39,13 +39,14 @@ export default function GraphPage() {
           setError(err.message);
           setLoading(false);
         });
-    } else if (!rawGraph) {
+    } else if (!useGraphStore.getState().rawGraph) {
       // No graph loaded and not from API, redirect to home
       router.push("/");
     } else {
       setLoading(false);
     }
-  }, [rawGraph, router, setGraph]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [router, setGraph]);
 
   if (loading) {
     return (
