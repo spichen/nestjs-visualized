@@ -1,15 +1,9 @@
 "use client";
 
 import { memo } from "react";
-import { Handle, Position, NodeProps } from "@xyflow/react";
+import { Handle, Position, NodeProps, Node } from "@xyflow/react";
 import { Shield, Layers, Filter, AlertTriangle } from "lucide-react";
-import { NodeMetadata } from "@/lib/types";
-
-interface InjectableNodeData {
-  label: string;
-  metadata: NodeMetadata;
-  colors: { bg: string; border: string; text: string };
-}
+import { FlowNodeData } from "@/lib/types";
 
 function getSubtypeIcon(subtype?: string) {
   switch (subtype) {
@@ -26,8 +20,8 @@ function getSubtypeIcon(subtype?: string) {
   }
 }
 
-function InjectableNodeComponent({ data, selected }: NodeProps) {
-  const { label, metadata, colors } = data as unknown as InjectableNodeData;
+function InjectableNodeComponent({ data, selected }: NodeProps<Node<FlowNodeData>>) {
+  const { label, metadata, colors } = data;
   const Icon = getSubtypeIcon(metadata.subtype);
 
   return (

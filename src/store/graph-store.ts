@@ -51,14 +51,19 @@ interface GraphState {
   clearGraph: () => void;
 }
 
-function computeFlowGraph(state: {
+interface ComputeState {
   parsedGraph: ParsedGraph | null;
   viewMode: ViewMode;
   showInternals: boolean;
   heatmapEnabled: boolean;
   searchQuery: string;
   typeFilters: Set<NodeMetadata["type"]>;
-}): { nodes: Node[]; edges: Edge[] } {
+}
+
+function computeFlowGraph(
+  state: ComputeState,
+  existingNodes?: Node[]
+): { nodes: Node[]; edges: Edge[] } {
   if (!state.parsedGraph) {
     return { nodes: [], edges: [] };
   }
@@ -71,6 +76,19 @@ function computeFlowGraph(state: {
     typeFilters: state.typeFilters,
   });
 
+  // If we have existing nodes with the same IDs, reuse their positions (skip layout)
+  if (existingNodes && existingNodes.length === transformed.nodes.length) {
+    const positionMap = new Map(existingNodes.map((n) => [n.id, n.position]));
+    const allMatch = transformed.nodes.every((n) => positionMap.has(n.id));
+    if (allMatch) {
+      const reusedNodes = transformed.nodes.map((n) => ({
+        ...n,
+        position: positionMap.get(n.id)!,
+      }));
+      return { nodes: reusedNodes, edges: transformed.edges };
+    }
+  }
+
   const layoutedNodes = applyDagreLayout(
     transformed.nodes,
     transformed.edges,
@@ -79,6 +97,8 @@ function computeFlowGraph(state: {
 
   return { nodes: layoutedNodes, edges: transformed.edges };
 }
+
+let searchDebounceTimer: ReturnType<typeof setTimeout> | null = null;
 
 export const useGraphStore = create<GraphState>((set, get) => ({
   // Initial state
@@ -124,8 +144,10 @@ export const useGraphStore = create<GraphState>((set, get) => ({
   },
 
   setHeatmapEnabled: (enabled) => {
-    const state = { ...get(), heatmapEnabled: enabled };
-    const { nodes, edges } = computeFlowGraph(state);
+    const current = get();
+    const state = { ...current, heatmapEnabled: enabled };
+    // Heatmap only changes colors, not the node set — reuse existing positions
+    const { nodes, edges } = computeFlowGraph(state, current.nodes);
     set({ heatmapEnabled: enabled, nodes, edges });
   },
 
@@ -136,9 +158,18 @@ export const useGraphStore = create<GraphState>((set, get) => ({
   },
 
   setSearchQuery: (query) => {
-    const state = { ...get(), searchQuery: query };
-    const { nodes, edges } = computeFlowGraph(state);
-    set({ searchQuery: query, nodes, edges, layoutVersion: get().layoutVersion + 1 });
+    // Update query immediately for responsive input
+    set({ searchQuery: query });
+
+    // Debounce the expensive graph recomputation
+    if (searchDebounceTimer) {
+      clearTimeout(searchDebounceTimer);
+    }
+    searchDebounceTimer = setTimeout(() => {
+      const state = { ...get(), searchQuery: query };
+      const { nodes, edges } = computeFlowGraph(state);
+      set({ nodes, edges, layoutVersion: get().layoutVersion + 1 });
+    }, 150);
   },
 
   toggleTypeFilter: (type) => {

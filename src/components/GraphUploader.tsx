@@ -6,6 +6,18 @@ import { Upload, FileJson, Clipboard, Play, AlertCircle } from "lucide-react";
 import { useGraphStore } from "@/store/graph-store";
 import { validateGraph } from "@/lib/parser";
 
+const MAX_JSON_SIZE = 10 * 1024 * 1024; // 10 MB
+
+function Divider() {
+  return (
+    <div className="flex items-center gap-4">
+      <div className="flex-1 h-px bg-gray-700" />
+      <span className="text-gray-500 text-sm">or</span>
+      <div className="flex-1 h-px bg-gray-700" />
+    </div>
+  );
+}
+
 export function GraphUploader() {
   const router = useRouter();
   const setGraph = useGraphStore((state) => state.setGraph);
@@ -17,6 +29,10 @@ export function GraphUploader() {
 
   const processJson = useCallback(
     (text: string) => {
+      if (text.length > MAX_JSON_SIZE) {
+        setError(`Input too large (${(text.length / 1024 / 1024).toFixed(1)} MB). Maximum size is 10 MB.`);
+        return;
+      }
       try {
         const json = JSON.parse(text);
         if (!validateGraph(json)) {
@@ -55,7 +71,7 @@ export function GraphUploader() {
       e.preventDefault();
       setIsDragging(false);
       const file = e.dataTransfer.files[0];
-      if (file && file.type === "application/json") {
+      if (file && (file.type === "application/json" || file.name.endsWith(".json"))) {
         handleFileUpload(file);
       } else {
         setError("Please drop a JSON file.");
@@ -131,12 +147,7 @@ export function GraphUploader() {
         </p>
       </div>
 
-      {/* Or Divider */}
-      <div className="flex items-center gap-4">
-        <div className="flex-1 h-px bg-gray-700" />
-        <span className="text-gray-500 text-sm">or</span>
-        <div className="flex-1 h-px bg-gray-700" />
-      </div>
+      <Divider />
 
       {/* Paste JSON */}
       <div className="space-y-3">
@@ -160,12 +171,7 @@ export function GraphUploader() {
         </button>
       </div>
 
-      {/* Or Divider */}
-      <div className="flex items-center gap-4">
-        <div className="flex-1 h-px bg-gray-700" />
-        <span className="text-gray-500 text-sm">or</span>
-        <div className="flex-1 h-px bg-gray-700" />
-      </div>
+      <Divider />
 
       {/* Load Sample */}
       <button

@@ -1,5 +1,9 @@
+import { NodeMetadata } from "./types";
+
+type NodeColorScheme = { bg: string; border: string; text: string };
+
 // Node colors by type
-export const NODE_COLORS: Record<string, { bg: string; border: string; text: string }> = {
+export const NODE_COLORS: Record<NodeMetadata["type"], NodeColorScheme> = {
   module: {
     bg: "#064e3b",
     border: "#10b981",
@@ -28,7 +32,7 @@ export const NODE_COLORS: Record<string, { bg: string; border: string; text: str
 };
 
 // Subtype colors for injectables (guards, pipes, etc.)
-export const SUBTYPE_COLORS: Record<string, { bg: string; border: string; text: string }> = {
+export const SUBTYPE_COLORS: Record<NonNullable<NodeMetadata["subtype"]>, NodeColorScheme> = {
   guard: {
     bg: "#78350f",
     border: "#f59e0b",
