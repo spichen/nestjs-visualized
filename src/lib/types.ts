@@ -70,6 +70,15 @@ export interface SerializedGraphJson {
   extras?: Extras;
 }
 
+// Shared node data passed to React Flow custom node components
+export interface FlowNodeData {
+  label: string;
+  metadata: NodeMetadata;
+  colors: { bg: string; border: string; text: string };
+  parent?: string;
+  [key: string]: unknown;
+}
+
 // View modes for the graph
 export type ViewMode = "module" | "class";
 

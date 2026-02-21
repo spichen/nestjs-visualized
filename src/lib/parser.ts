@@ -5,6 +5,7 @@ export interface ParsedGraph {
   nodes: Map<string, GraphNode>;
   edges: Map<string, GraphEdge>;
   nodesByParent: Map<string, GraphNode[]>;
+  nodesByLabel: Map<string, GraphNode>;
   moduleNodes: GraphNode[];
   classNodes: GraphNode[];
   internalNodeIds: Set<string>;
@@ -42,6 +43,7 @@ export function parseGraph(json: SerializedGraphJson): ParsedGraph {
   const nodes = new Map<string, GraphNode>();
   const edges = new Map<string, GraphEdge>();
   const nodesByParent = new Map<string, GraphNode[]>();
+  const nodesByLabel = new Map<string, GraphNode>();
   const moduleNodes: GraphNode[] = [];
   const classNodes: GraphNode[] = [];
   const internalNodeIds = new Set<string>();
@@ -49,6 +51,7 @@ export function parseGraph(json: SerializedGraphJson): ParsedGraph {
   // Parse nodes
   for (const [id, node] of Object.entries(json.nodes)) {
     nodes.set(id, node);
+    nodesByLabel.set(node.label, node);
 
     // Check if internal
     const isInternal =
@@ -89,6 +92,7 @@ export function parseGraph(json: SerializedGraphJson): ParsedGraph {
     nodes,
     edges,
     nodesByParent,
+    nodesByLabel,
     moduleNodes,
     classNodes,
     internalNodeIds,

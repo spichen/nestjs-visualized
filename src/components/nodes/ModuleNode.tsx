@@ -1,18 +1,12 @@
 "use client";
 
 import { memo } from "react";
-import { Handle, Position, NodeProps } from "@xyflow/react";
+import { Handle, Position, NodeProps, Node } from "@xyflow/react";
 import { Package, Globe, Zap } from "lucide-react";
-import { NodeMetadata } from "@/lib/types";
+import { FlowNodeData } from "@/lib/types";
 
-interface ModuleNodeData {
-  label: string;
-  metadata: NodeMetadata;
-  colors: { bg: string; border: string; text: string };
-}
-
-function ModuleNodeComponent({ data, selected }: NodeProps) {
-  const { label, metadata, colors } = data as unknown as ModuleNodeData;
+function ModuleNodeComponent({ data, selected }: NodeProps<Node<FlowNodeData>>) {
+  const { label, metadata, colors } = data;
 
   return (
     <>

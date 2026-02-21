@@ -98,12 +98,12 @@ console.log(`\x1b[32m
 console.log(`\x1b[36m→\x1b[0m Fetching graph from: ${graphUrl}`);
 
 // Fetch the graph
-function fetch(url) {
+function fetchUrl(url) {
   return new Promise((resolve, reject) => {
     const client = url.startsWith("https") ? https : http;
     const req = client.get(url, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        return fetch(res.headers.location).then(resolve).catch(reject);
+        return fetchUrl(res.headers.location).then(resolve).catch(reject);
       }
       if (res.statusCode !== 200) {
         reject(new Error(`HTTP ${res.statusCode}`));
@@ -125,7 +125,7 @@ async function main() {
   let graphData;
 
   try {
-    const response = await fetch(graphUrl);
+    const response = await fetchUrl(graphUrl);
     graphData = JSON.parse(response);
     console.log(`\x1b[32m✓\x1b[0m Graph fetched successfully (${Object.keys(graphData.nodes || {}).length} nodes)`);
   } catch (error) {
@@ -161,8 +161,11 @@ async function main() {
 
   // Create server
   const server = http.createServer((req, res) => {
-    // CORS headers
-    res.setHeader("Access-Control-Allow-Origin", "*");
+    // CORS headers - restrict to localhost origins
+    const origin = req.headers.origin || "";
+    if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      res.setHeader("Access-Control-Allow-Origin", origin);
+    }
     res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
 
     // Serve the graph data
@@ -177,7 +180,14 @@ async function main() {
     if (filePath === "/") filePath = "/index.html";
     if (filePath === "/graph") filePath = "/graph.html";
 
-    const fullPath = path.join(distDir, filePath);
+    const fullPath = path.resolve(distDir, "." + filePath);
+
+    // Prevent path traversal
+    if (!fullPath.startsWith(distDir + path.sep) && fullPath !== distDir) {
+      res.writeHead(403);
+      res.end("Forbidden");
+      return;
+    }
 
     // Try with .html extension if not found
     let actualPath = fullPath;

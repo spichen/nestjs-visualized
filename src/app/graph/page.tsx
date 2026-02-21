@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGraphStore } from "@/store/graph-store";
 import { GraphCanvas } from "@/components/GraphCanvas";
@@ -15,14 +15,17 @@ export default function GraphPage() {
   const setGraph = useGraphStore((state) => state.setGraph);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const initialized = useRef(false);
 
-  // Check for API source on mount
+  // Load graph data on mount (once only)
   useEffect(() => {
+    if (initialized.current) return;
+    initialized.current = true;
+
     const params = new URLSearchParams(window.location.search);
     const source = params.get("source");
 
     if (source === "api") {
-      // Fetch graph from CLI server
       fetch("/api/graph")
         .then((res) => {
           if (!res.ok) throw new Error("Failed to fetch graph");
@@ -40,12 +43,10 @@ export default function GraphPage() {
           setLoading(false);
         });
     } else if (!useGraphStore.getState().rawGraph) {
-      // No graph loaded and not from API, redirect to home
       router.push("/");
     } else {
       setLoading(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [router, setGraph]);
 
   if (loading) {

@@ -7,6 +7,7 @@ import {
   Settings,
   Route,
   Shield,
+  Waypoints,
   X,
   ChevronRight,
   Clock,
@@ -23,6 +24,7 @@ const TYPE_OPTIONS: { type: NodeMetadata["type"]; label: string; icon: typeof Pa
   { type: "provider", label: "Providers", icon: Settings },
   { type: "controller", label: "Controllers", icon: Route },
   { type: "injectable", label: "Injectables", icon: Shield },
+  { type: "middleware", label: "Middleware", icon: Waypoints },
 ];
 
 export function Sidebar() {

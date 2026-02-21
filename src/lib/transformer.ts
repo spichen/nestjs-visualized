@@ -1,6 +1,6 @@
 import { Node, Edge } from "@xyflow/react";
 import { ParsedGraph } from "./parser";
-import { ViewMode, GraphNode, NodeMetadata } from "./types";
+import { ViewMode, GraphNode, NodeMetadata, FlowNodeData } from "./types";
 import {
   NODE_COLORS,
   SUBTYPE_COLORS,
@@ -98,16 +98,18 @@ export function transformGraph(
     const dimensions =
       viewMode === "module" ? NODE_DIMENSIONS.module : NODE_DIMENSIONS.class;
 
+    const nodeData: FlowNodeData = {
+      label: node.label,
+      metadata: node.metadata,
+      colors,
+      parent: node.parent,
+    };
+
     const flowNode: Node = {
       id: node.id,
       type: getNodeType(node),
       position: { x: 0, y: 0 }, // Will be set by layout
-      data: {
-        label: node.label,
-        metadata: node.metadata,
-        colors,
-        parent: node.parent,
-      },
+      data: nodeData,
       style: {
         width: dimensions.width,
         height: dimensions.height,

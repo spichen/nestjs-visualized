@@ -76,7 +76,8 @@ export function EntrypointPanel() {
             const Icon = getEntrypointIcon(entrypoint.type);
             const isSelected =
               selectedEntrypoint?.methodName === entrypoint.methodName &&
-              selectedEntrypoint?.className === entrypoint.className;
+              selectedEntrypoint?.className === entrypoint.className &&
+              selectedEntrypoint?.metadata.path === entrypoint.metadata.path;
             const method = entrypoint.metadata.requestMethod || "GET";
             const path = entrypoint.metadata.path || "/";
 
@@ -87,9 +88,7 @@ export function EntrypointPanel() {
                   selectEntrypoint(isSelected ? null : entrypoint);
                   // Find and select the controller node
                   if (parsedGraph) {
-                    const node = Array.from(parsedGraph.nodes.values()).find(
-                      (n) => n.label === entrypoint.className
-                    );
+                    const node = parsedGraph.nodesByLabel.get(entrypoint.className);
                     if (node) selectNode(node.id);
                   }
                 }}
